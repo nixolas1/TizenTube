@@ -11,6 +11,7 @@ const startServer = require('./utils/cobaltProxyServer.js');
 const URL = require('url');
 const path = require('path');
 const localOverride = require('fs').readFileSync(path.join(__dirname, 'local-overrides.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+const userscript = require('fs').readFileSync(path.join(__dirname, 'userScript.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 const injector = require('./utils/injector.js');
 
 app.use((req, res, next) => {
@@ -141,7 +142,7 @@ app.all('*', (req, res) => {
                 return response.text().then((text) => {
                     if (req.url.indexOf('/tv') === 0 && req.url.indexOf('/tv_config') === -1) {
                         // Insert the userscript for TizenTube
-                        text += `<script src="https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.js?ver=${Date.now()}"></script><script>${localOverride}</script>`;
+                        text += `<script>${userscript}</script><script>${localOverride}</script>`;
                     }
 
                     const proxyPrefix = `http://localhost:${PORT}/cors-bypass/`;

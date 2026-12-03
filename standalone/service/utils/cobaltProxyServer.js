@@ -9,6 +9,7 @@ const tls = require('tls');
 const forge = require('node-forge');
 const url = require('url');
 const localOverride = fs.readFileSync(require('path').join(__dirname, 'local-overrides.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+const userscript = fs.readFileSync(require('path').join(__dirname, 'userScript.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 
 const proxyPort = 8101;
 
@@ -156,7 +157,7 @@ function startServer() {
                                 ''
                             );
 
-                            body = body.replace('</body>', `<script src="https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.js?ver=${Date.now()}"></script><script>${localOverride}</script></body>`);
+                            body = body.replace('</body>', () => `<script>${userscript}</script><script>${localOverride}</script></body>`);
 
                             headers['content-length'] = Buffer.byteLength(body, 'utf8');
                             headers['connection'] = 'close';

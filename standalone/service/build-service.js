@@ -20,6 +20,7 @@ async function build() {
     if (!fs.existsSync(outDir)) fs.mkdirSync(outDir);
 
     fs.writeFileSync(path.join(outDir, 'index.js'), fixedCode);
+    fs.copyFileSync(path.join(__dirname, '../../dist/userScript.js'), path.join(outDir, 'userScript.js'));
     fs.copyFileSync(path.join(__dirname, '../local-overrides.js'), path.join(outDir, 'local-overrides.js'));
 
     fs.rmSync(path.join(__dirname, 'transpiled'), { recursive: true, force: true });
