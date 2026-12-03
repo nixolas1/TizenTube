@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "prebuild": "npm --prefix ../../mods install --no-package-lock && npm --prefix ../../mods run build",
     "build": "babel . --out-dir transpiled --copy-files && node build-service.js"
   },
   "keywords": [],

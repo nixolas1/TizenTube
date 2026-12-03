@@ -4,11 +4,11 @@ The feat/watch-sessions branch contains the upstream-facing mods changes.
 This branch merges that feature with the Frame launcher and Home membership
 filter. Both standalone HTML paths load the built userscript packaged inside
 the widget. To update upstream code, merge upstream main, rebuild the mods
-bundle first, and rebuild the service so it copies that bundle into dist.
+bundle and service together using the service build below. Its prebuild step
+installs the mods dependencies and builds the userscript, including on release CI.
 
 From the repository root, with dependencies installed in each package:
 
-    npm --prefix mods run build
     (cd service && npx rollup -c rollup.config.js)
     npm --prefix standalone/service run build
     node standalone/local-tests/filter.cjs
